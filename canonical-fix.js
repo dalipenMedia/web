@@ -46,9 +46,9 @@
         }
     }
     
-    // Handle chat subdomain redirects
-    function handleChatSubdomain() {
-        if (window.location.hostname === 'chat.dalipen.com') {
+    // Handle platform subdomain redirects
+    function handlePlatformSubdomain() {
+        if (window.location.hostname === 'platform.dalipen.com') {
             const path = window.location.pathname;
             if (path === '/search' || path === '/home') {
                 window.location.href = 'https://www.dalipen.com/';
@@ -61,19 +61,19 @@
         document.addEventListener('DOMContentLoaded', function() {
             redirectToCanonical();
             addCanonicalLink();
-            handleChatSubdomain();
+            handlePlatformSubdomain();
         });
     } else {
         redirectToCanonical();
         addCanonicalLink();
-        handleChatSubdomain();
+        handlePlatformSubdomain();
     }
     
     // Also run on navigation events
     window.addEventListener('popstate', function() {
         redirectToCanonical();
         addCanonicalLink();
-        handleChatSubdomain();
+        handlePlatformSubdomain();
     });
     
 })(); 
