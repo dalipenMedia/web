@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Create this video with Kolay</title>
+  <meta name="description" content="Preview this video template and create your own version with Kolay.">
+  <meta name="theme-color" content="#14120f">
+  <meta property="og:type" content="video.other">
+  <meta property="og:site_name" content="Kolay">
+  <meta property="og:title" content="Create this video with Kolay">
+  <meta property="og:description" content="Preview this template and make your own video in minutes.">
+  <meta property="og:image" content="https://www.dalipen.com/res/kolay.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/css/kolay-template.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/kolay" aria-label="Kolay home">
+      <img src="/res/kolay.png" alt="Kolay" width="42" height="42">
+      <span>Kolay</span>
+    </a>
+    <a class="home-link" id="home-link" href="/kolay">Video Maker</a>
+  </header>
+
+  <main class="page-shell">
+    <section id="loading" class="state-card" aria-live="polite">
+      <div class="loader" aria-hidden="true"></div>
+      <p id="loading-text">Loading template…</p>
+    </section>
+
+    <section id="error" class="state-card hidden" role="alert">
+      <div class="error-icon" aria-hidden="true">!</div>
+      <h1 id="error-title">Template unavailable</h1>
+      <p id="error-message">This template may have been removed or the link is incomplete.</p>
+      <a id="browse-button" class="secondary-button" href="/kolay">Explore Kolay</a>
+    </section>
+
+    <article id="template" class="template-card hidden">
+      <div class="preview-wrap">
+        <video id="preview-video" controls playsinline preload="metadata"></video>
+        <img id="preview-image" class="hidden" alt="Template preview">
+        <div class="preview-badge" id="preview-badge">VIDEO TEMPLATE</div>
+      </div>
+      <div class="template-copy">
+        <p class="eyebrow" id="eyebrow">MAKE IT YOURS</p>
+        <h1 id="template-name"></h1>
+        <p id="template-description">Add your photos, create the video and share it with friends.</p>
+        <div class="template-meta">
+          <span id="template-author" class="hidden"></span>
+          <button id="share-button" class="share-button" type="button">Share template</button>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <div id="create-bar" class="create-bar hidden">
+    <div class="create-bar-inner">
+      <div class="create-copy">
+        <strong id="create-title">Create with Kolay</strong>
+        <span id="create-subtitle">Open the app and use this template</span>
+      </div>
+      <button id="create-button" class="create-button" type="button">Create now</button>
+    </div>
+  </div>
+
+  <script src="/js/kolay-template.js" defer></script>
+</body>
+</html>

@@ -30,6 +30,9 @@ RewriteRule ^pt/$ /pt/index.html [L]
 # Redirect old URLs to new ones
 RewriteRule ^privacy-policy$ /privacy-policy.html [R=301,L]
 RewriteRule ^kolay$ /kolay.html [R=301,L]
+RewriteRule ^kolay_template$ /kolay_template.html [L]
+RewriteRule ^(hi|zh|pt)/kolay_template$ /kolay_template.html [L]
+RewriteRule ^deeplink/template$ /kolay_template.html [L]
 RewriteRule ^about-us$ /about.html [R=301,L]
 RewriteRule ^contact-information$ /contact.html [R=301,L]
 RewriteRule ^home$ / [R=301,L]
@@ -113,4 +116,4 @@ Header always set Referrer-Policy "strict-origin-when-cross-origin"
     AddOutputFilterByType DEFLATE application/rss+xml
     AddOutputFilterByType DEFLATE application/javascript
     AddOutputFilterByType DEFLATE application/x-javascript
-</IfModule> 
+</IfModule>
