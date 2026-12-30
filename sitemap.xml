@@ -65,6 +65,38 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dalipen.com/kolay" />
   </url>
   <url>
+    <loc>https://www.dalipen.com/ai-video</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dalipen.com/ai-video" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.dalipen.com/zh/ai-video" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.dalipen.com/pt/ai-video" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.dalipen.com/hi/ai-video" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dalipen.com/ai-video" />
+  </url>
+  <url>
+    <loc>https://www.dalipen.com/zh/ai-video</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dalipen.com/ai-video" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.dalipen.com/zh/ai-video" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.dalipen.com/pt/ai-video" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.dalipen.com/hi/ai-video" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dalipen.com/ai-video" />
+  </url>
+  <url>
+    <loc>https://www.dalipen.com/pt/ai-video</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dalipen.com/ai-video" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.dalipen.com/zh/ai-video" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.dalipen.com/pt/ai-video" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.dalipen.com/hi/ai-video" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dalipen.com/ai-video" />
+  </url>
+  <url>
+    <loc>https://www.dalipen.com/hi/ai-video</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dalipen.com/ai-video" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.dalipen.com/zh/ai-video" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.dalipen.com/pt/ai-video" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.dalipen.com/hi/ai-video" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dalipen.com/ai-video" />
+  </url>
+  <url>
     <loc>https://www.dalipen.com/about</loc>
   </url>
   <url>

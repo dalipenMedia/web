@@ -113,11 +113,7 @@ html[lang="zh"] .site h1 em, html[lang="hi"] .site h1 em { font-family: inherit;
 .feature-mark { width: 24px; height: 19px; margin-bottom: 19px; color: var(--purple); font-size: 24px; line-height: .8; }
 .home-features .feature-mark { color: #d9c6ff; }
 
-.platform-panel { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 6vw, 76px); align-items: center; }
-.platform-panel h2, .update-panel h2 { margin-top: 10px; }
-.tool-list { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; padding: 1px; border-radius: 19px; background: var(--line); overflow: hidden; }
-.tool-list article { padding: 19px; background: #f3f0fb; }
-.tool-list p { color: var(--muted); margin-top: 5px; font-size: .9rem; }
+.update-panel h2 { margin-top: 10px; }
 
 .gallery-section { background: #f1edf8; border-block: 1px solid #e6ddef; }
 .gallery-section .section { padding-block: clamp(36px, 5vw, 65px); }
@@ -171,7 +167,7 @@ html[lang="zh"] .site h1 em, html[lang="hi"] .site h1 em { font-family: inherit;
   .header-inner { min-height: 66px; column-gap: 12px; flex-wrap: wrap; padding-block: 10px; }
   .site-nav { justify-content: start; gap: 14px 20px; flex-wrap: wrap; }
   .header-inner > .site-nav { flex-basis: 100%; order: 3; }
-  .hero, .platform-panel, .update-panel { grid-template-columns: minmax(0, 1fr); }
+  .hero, .update-panel { grid-template-columns: minmax(0, 1fr); }
   .hero { gap: 29px; }
   .showcase { width: min(100%, 500px); }
   .feature-grid, .content-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -182,5 +178,14 @@ html[lang="zh"] .site h1 em, html[lang="hi"] .site h1 em { font-family: inherit;
 @media (max-width: 430px) {
   .feature-grid, .content-grid, .content-grid--two { grid-template-columns: 1fr; }
   .home-features .feature-card { min-height: 0; }
-  .tool-list article { padding: 14px; }
+}
+
+.ai-promo { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: center; }
+.ai-promo h2 a { text-decoration: none; }
+.ai-promo h2 a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .12em; }
+.ai-promo .actions { flex-direction: column; align-items: flex-start; margin-top: 0; }
+.ai-promo .button { background: #f9f7ff; }
+.home-features-spaced { margin-block: clamp(26px, 4vw, 56px); }
+@media (max-width: 700px) {
+  .ai-promo { grid-template-columns: minmax(0, 1fr); }
 }
