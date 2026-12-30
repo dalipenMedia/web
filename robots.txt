@@ -19,6 +19,7 @@ Allow: /favicon.webp
 
 # Sitemap location
 Sitemap: https://www.dalipen.com/sitemap.xml
+Sitemap: https://www.dalipen.com/video-sitemap.xml
 
 # Crawl delay (optional)
 Crawl-delay: 1

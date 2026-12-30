@@ -228,3 +228,29 @@ html[lang="zh"] .site h1 em, html[lang="hi"] .site h1 em { font-family: inherit;
   .case-media, .case-media-wide { grid-template-columns: minmax(0, 1fr); }
   .case-media img { width: min(100%, 160px); }
 }
+
+.watch-page { max-width: 960px; }
+.watch-intro { padding-block: clamp(24px, 4vw, 49px) 16px; }
+.watch-intro h1 {
+  margin-top: 8px;
+  font-size: clamp(2rem, 4.3vw, 3.7rem);
+  overflow-wrap: anywhere;
+}
+.watch-stage { margin: 0; max-width: 840px; }
+.watch-stage-portrait { width: min(100%, 330px); }
+.watch-stage video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 18px;
+  background: var(--dark);
+}
+.watch-stage figcaption { margin-top: 10px; color: var(--muted); }
+.watch-details { padding-block: 27px clamp(35px, 5vw, 65px); }
+.watch-details .case-layout { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+.watch-details figure { margin: 0; max-width: 210px; }
+.watch-details img { height: auto; border-radius: 12px; }
+.watch-details figcaption { margin-top: 7px; color: var(--muted); font-size: .9rem; }
+@media (max-width: 560px) {
+  .watch-details .case-layout { grid-template-columns: minmax(0, 1fr); }
+}
