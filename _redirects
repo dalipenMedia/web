@@ -16,3 +16,12 @@
 /hi/kolay_template /kolay_template 301
 /zh/kolay_template /kolay_template 301
 /pt/kolay_template /kolay_template 301
+
+# Retired shared presenter assets
+/res/ai-cases/digital-human.mp4 /res/ai-cases/presenter-en.mp4 301
+/res/ai-cases/digital-human-poster.webp /res/ai-cases/presenter-en.webp 301
+/res/ai-cases/digital-human-input.webp /res/ai-cases/host.webp 301
+/res/ai-cases/digital-human-en.vtt /res/ai-cases/presenter-en-en.vtt 301
+/res/ai-cases/digital-human-zh.vtt /res/ai-cases/presenter-en-zh.vtt 301
+/res/ai-cases/digital-human-hi.vtt /res/ai-cases/presenter-en-hi.vtt 301
+/res/ai-cases/digital-human-pt.vtt /res/ai-cases/presenter-en-pt.vtt 301
