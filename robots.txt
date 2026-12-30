@@ -4,9 +4,6 @@ Allow: /
 # Disallow admin and private areas
 Disallow: /admin/
 Disallow: /.well-known/
-Disallow: /css/
-Disallow: /js/
-Disallow: /res/
 
 # Disallow problematic URLs with parameters
 Disallow: /*?from=AppAgg.com

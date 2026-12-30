@@ -39,18 +39,18 @@
       "publisher": {
         "@id": "https://www.dalipen.com/#organization"
       },
-      "potentialAction": {
-        "@type": "SearchAction",
-        "target": "https://www.dalipen.com/search?query={search_term_string}",
-        "query-input": "required name=search_term_string"
-      },
-      "inLanguage": ["en", "hi", "zh", "pt"]
+      "inLanguage": [
+        "en",
+        "hi",
+        "zh",
+        "pt"
+      ]
     },
     {
       "@type": "SoftwareApplication",
-      "name": "Kolay Video Maker",
-      "description": "AI-driven video editing app for creating professional-quality short videos and vlogs",
-      "url": "https://www.dalipen.com/kolay.html",
+      "name": "Kolay - AI Video Editor",
+      "description": "Make short videos and vlogs with Kolay’s templates, multitrack editor, music, and effects. Try Photo Play to create something with a single photo.",
+      "url": "https://www.dalipen.com/kolay",
       "applicationCategory": "MultimediaApplication",
       "operatingSystem": "Android, iOS",
       "offers": {
@@ -60,7 +60,13 @@
       },
       "publisher": {
         "@id": "https://www.dalipen.com/#organization"
-      }
+      },
+      "image": "https://www.dalipen.com/res/kolay.png",
+      "screenshot": "https://www.dalipen.com/res/kolay-store/ios-01.webp",
+      "installUrl": [
+        "https://play.google.com/store/apps/details?id=com.kolay.videomaker",
+        "https://apps.apple.com/app/id6683305287"
+      ]
     },
     {
       "@type": "WebApplication",
@@ -77,35 +83,6 @@
       "publisher": {
         "@id": "https://www.dalipen.com/#organization"
       }
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "What is Dalipen?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Dalipen is an AI-powered platform that provides video creation and multimedia tools, including digital humans, text-to-speech, speech-to-text, and video generation using GLM and Stable Diffusion technology."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What is Kolay Video Maker?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Kolay is a powerful AI-driven video editing app that enables users to create professional-quality short videos and vlogs easily on their mobile devices with over 8,000 templates and 1,000+ music tracks."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How can I contact Dalipen?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "You can contact Dalipen via email at administrator@dalipen.com or through our contact page. We typically respond within 24 hours."
-          }
-        }
-      ]
     }
   ]
-} 
+}

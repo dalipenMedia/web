@@ -1,93 +1,37 @@
 # Enable URL rewriting
 RewriteEngine On
+# Kolay shares its page name with the directory containing its policies.
+RewriteOptions AllowNoSlash
+<If "%{REQUEST_URI} =~ m#^/(?:(?:hi|zh|pt)/)?kolay$#">
+    DirectorySlash Off
+</If>
 
-# Force HTTPS
+# Use the published host for Dalipen's public site.
+RewriteCond %{HTTP_HOST} ^(?:www\.)?dalipen\.com$ [NC]
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} !^www\.dalipen\.com$ [NC]
+RewriteRule ^ https://www.dalipen.com%{REQUEST_URI} [R=301,L]
+
 RewriteCond %{HTTPS} off
-RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
 
-# Remove www prefix
-RewriteCond %{HTTP_HOST} ^www\.(.*)$ [NC]
-RewriteRule ^(.*)$ https://%1/$1 [R=301,L]
+RewriteCond %{HTTP_HOST} ^chat\.dalipen\.com$ [NC]
+RewriteRule ^(?:search|home)$ https://www.dalipen.com/ [R=301,L]
 
-# Handle language redirects
-RewriteCond %{HTTP:Accept-Language} ^hi [NC]
-RewriteCond %{REQUEST_URI} ^/$
-RewriteRule ^$ /hi/ [R=302,L]
-
-RewriteCond %{HTTP:Accept-Language} ^zh [NC]
-RewriteCond %{REQUEST_URI} ^/$
-RewriteRule ^$ /zh/ [R=302,L]
-
-RewriteCond %{HTTP:Accept-Language} ^pt [NC]
-RewriteCond %{REQUEST_URI} ^/$
-RewriteRule ^$ /pt/ [R=302,L]
-
-# Fix common 404 errors with redirects
-RewriteRule ^hi/$ /hi/index.html [L]
-RewriteRule ^zh/$ /zh/index.html [L]
-RewriteRule ^pt/$ /pt/index.html [L]
-
-# Redirect old URLs to new ones
-RewriteRule ^privacy-policy$ /privacy-policy.html [R=301,L]
-RewriteRule ^kolay$ /kolay.html [R=301,L]
-RewriteRule ^kolay_template$ /kolay_template.html [L]
-RewriteRule ^(hi|zh|pt)/kolay_template$ /kolay_template.html [L]
-RewriteRule ^deeplink/template$ /kolay_template.html [L]
-RewriteRule ^about-us$ /about.html [R=301,L]
-RewriteRule ^contact-information$ /contact.html [R=301,L]
+# Preserve historical page and deep link aliases.
 RewriteRule ^home$ / [R=301,L]
+RewriteRule ^about-us$ /about [R=301,L]
+RewriteRule ^contact-information$ /contact [R=301,L]
+RewriteRule ^privacypolicy$ /privacy-policy [R=301,L]
+RewriteRule ^(?:hi|zh|pt)/about(?:\.html)?$ /about [R=301,L]
+RewriteRule ^(?:zh|pt)/contact(?:\.html)?$ /contact [R=301,L]
+RewriteRule ^(?:kolay_template|(?:hi|zh|pt)/kolay_template|deeplink/template)$ /kolay_template.html [L]
 
-# Redirect Kolay policy pages
-RewriteRule ^kolay/kolay_privacy_policy$ /kolay/kolay_privacy_policy.html [R=301,L]
-RewriteRule ^kolay/kolay_terms_of_use$ /kolay/kolay_terms_of_use.html [R=301,L]
-RewriteRule ^kolay/kolay_user_agreement$ /kolay/kolay_user_agreement.html [R=301,L]
+# Serve static HTML at the same extensionless URLs used in the sitemap.
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.+[^/])$ $1.html [L]
 
-# Redirect language-specific Kolay policy pages
-RewriteRule ^hi/kolay/kolay_privacy_policy$ /hi/kolay/kolay_privacy_policy.html [R=301,L]
-RewriteRule ^hi/kolay/kolay_terms_of_use$ /hi/kolay/kolay_terms_of_use.html [R=301,L]
-RewriteRule ^hi/kolay/kolay_user_agreement$ /hi/kolay/kolay_user_agreement.html [R=301,L]
-
-RewriteRule ^zh/kolay/kolay_privacy_policy$ /zh/kolay/kolay_privacy_policy.html [R=301,L]
-RewriteRule ^zh/kolay/kolay_terms_of_use$ /zh/kolay/kolay_terms_of_use.html [R=301,L]
-RewriteRule ^zh/kolay/kolay_user_agreement$ /zh/kolay/kolay_user_agreement.html [R=301,L]
-
-RewriteRule ^pt/kolay/kolay_privacy_policy$ /pt/kolay/kolay_privacy_policy.html [R=301,L]
-RewriteRule ^pt/kolay/kolay_terms_of_use$ /pt/kolay/kolay_terms_of_use.html [R=301,L]
-RewriteRule ^pt/kolay/kolay_user_agreement$ /pt/kolay/kolay_user_agreement.html [R=301,L]
-
-# Redirect old privacy policy URLs
-RewriteRule ^privacypolicy$ /privacy-policy.html [R=301,L]
-
-# Handle chat subdomain canonical issues
-RewriteCond %{HTTP_HOST} ^chat\.dalipen\.com$ [NC]
-RewriteRule ^search$ https://www.dalipen.com/ [R=301,L]
-RewriteCond %{HTTP_HOST} ^chat\.dalipen\.com$ [NC]
-RewriteRule ^home$ https://www.dalipen.com/ [R=301,L]
-
-# Handle UTM parameter canonical issues
-RewriteCond %{QUERY_STRING} ^from=AppAgg\.com&utm_campaign=AppAgg\.com&utm_medium=referral&utm_source=AppAgg\.com$ [NC]
-RewriteRule ^kolay$ /kolay.html [R=301,L]
-
-# Handle any UTM parameters on kolay page
-RewriteCond %{QUERY_STRING} ^.*utm_.*=.*$ [NC]
-RewriteRule ^kolay$ /kolay.html [R=301,L]
-
-# Handle AppAgg.com referral parameters
-RewriteCond %{QUERY_STRING} ^.*from=AppAgg\.com.*$ [NC]
-RewriteRule ^kolay$ /kolay.html [R=301,L]
-
-# Handle missing language pages
-RewriteRule ^hi/about$ /hi/about.html [R=301,L]
-RewriteRule ^hi/contact$ /hi/contact.html [R=301,L]
-RewriteRule ^hi/privacy-policy$ /hi/privacy-policy.html [R=301,L]
-
-RewriteRule ^zh/about$ /zh/about.html [R=301,L]
-RewriteRule ^zh/contact$ /zh/contact.html [R=301,L]
-RewriteRule ^zh/privacy-policy$ /zh/privacy-policy.html [R=301,L]
-
-RewriteRule ^pt/about$ /pt/about.html [R=301,L]
-RewriteRule ^pt/contact$ /pt/contact.html [R=301,L]
-RewriteRule ^pt/privacy-policy$ /pt/privacy-policy.html [R=301,L]
+ErrorDocument 404 /404.html
 
 # Security headers
 Header always set X-Content-Type-Options nosniff
