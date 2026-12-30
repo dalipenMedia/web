@@ -189,3 +189,42 @@ html[lang="zh"] .site h1 em, html[lang="hi"] .site h1 em { font-family: inherit;
 @media (max-width: 700px) {
   .ai-promo { grid-template-columns: minmax(0, 1fr); }
 }
+
+.case-study + .case-study { margin-top: 42px; }
+.case-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(20px, 4vw, 48px);
+}
+.case-media {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+}
+.case-media-wide { grid-template-columns: minmax(0, 4fr) minmax(0, 1fr); }
+.case-media figure { min-width: 0; margin: 0; }
+.case-media video, .case-media img { display: block; width: 100%; height: auto; border-radius: 12px; }
+.case-media video { background: var(--dark); max-height: 35rem; }
+.case-media figcaption { margin-top: 6px; color: var(--muted); font-size: .86rem; }
+.case-study h3 { font-size: clamp(1.45rem, 2.5vw, 2.15rem); }
+.case-heading { margin-bottom: 17px; }
+.case-heading h3 + p { margin-top: 8px; max-width: 70ch; }
+.case-copy h4 { margin: 15px 0 4px; }
+.case-copy ol { margin: 0; padding-inline-start: 1.35em; }
+.case-copy li + li { margin-top: 6px; }
+.case-copy .actions { margin-top: 17px; }
+.case-transcript { margin-top: 16px; }
+.case-transcript summary { width: fit-content; color: var(--purple); font-weight: 700; cursor: pointer; }
+.case-transcript ul { margin-block: 6px 0; padding-inline-start: 1.35em; }
+.case-transcript li + li { margin-top: 4px; }
+
+@media (max-width: 760px) {
+  .case-layout { grid-template-columns: minmax(0, 1fr); }
+  .case-media { width: min(100%, 600px); }
+}
+@media (max-width: 480px) {
+  .case-media, .case-media-wide { grid-template-columns: minmax(0, 1fr); }
+  .case-media img { width: min(100%, 160px); }
+}
